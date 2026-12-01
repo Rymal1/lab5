@@ -1,0 +1,166 @@
+/* Michael Ansara - CST 336 Lab 5 */
+
+body {
+   background-color: #1f2430;
+   color: #e9e6df;
+   font-family: Georgia, "Times New Roman", serif;
+}
+
+header {
+   background-color: #151922;
+   border-bottom: 3px solid #f2c14e;
+   text-align: center;
+   padding: 24px 16px 14px;
+   margin-bottom: 30px;
+}
+
+header h1 {
+   font-size: 40px;
+   letter-spacing: 1px;
+   margin-bottom: 4px;
+}
+
+header h1 a {
+   color: #f2c14e;
+   text-decoration: none;
+}
+
+header h1 a:hover {
+   color: #ffffff;
+}
+
+header p {
+   color: #a9a49a;
+   font-style: italic;
+   margin: 0;
+}
+
+main {
+   max-width: 900px;
+   min-height: 65vh;
+}
+
+h2 {
+   color: #f2c14e;
+   font-size: 24px;
+}
+
+.search-box {
+   background-color: #2a3040;
+   border-radius: 10px;
+   padding: 20px 24px;
+   height: 100%;
+}
+
+.search-box .form-label {
+   color: #c9c4ba;
+   font-size: 15px;
+}
+
+.search-box button {
+   margin-top: 12px;
+   font-family: Arial, Helvetica, sans-serif;
+   font-weight: bold;
+}
+
+.likes-range {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+   border-color: #f2c14e;
+   box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.35);
+}
+
+.small {
+   color: #a9a49a;
+}
+
+.no-results {
+   color: #ff8f7a;
+   font-weight: bold;
+}
+
+.quote-card {
+   background-color: #2a3040;
+   border-left: 5px solid #f2c14e;
+   border-radius: 8px;
+   padding: 16px 20px;
+   margin-bottom: 14px;
+   transition: transform 0.15s;
+}
+
+.quote-card:hover {
+   transform: translateX(4px);
+}
+
+.quote {
+   font-size: 20px;
+   margin-bottom: 6px;
+}
+
+.author {
+   text-align: right;
+   margin-bottom: 8px;
+}
+
+.authorLink {
+   color: #f2c14e;
+   font-style: italic;
+}
+
+.authorLink:hover {
+   color: #ffffff;
+}
+
+.badge {
+   font-family: Arial, Helvetica, sans-serif;
+   font-weight: normal;
+}
+
+/* modal */
+.modal-content {
+   color: #222222;
+}
+
+.author-details {
+   display: flex;
+   gap: 20px;
+   align-items: flex-start;
+}
+
+.author-details img {
+   width: 180px;
+   border-radius: 8px;
+}
+
+.author-details p {
+   margin-bottom: 6px;
+}
+
+.bio {
+   margin-top: 16px;
+   line-height: 1.6;
+}
+
+footer {
+   background-color: #151922;
+   color: #8d887f;
+   text-align: center;
+   font-size: 13px;
+   padding: 16px;
+   margin-top: 40px;
+}
+
+footer p {
+   margin: 2px 0;
+}
+
+@media (max-width: 576px) {
+   .author-details {
+      flex-direction: column;
+   }
+}

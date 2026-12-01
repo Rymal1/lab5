@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+   <%- include('partials/header.ejs') %>
+
+   <main class="container">
+      <div class="row g-4">
+
+         <div class="col-md-6">
+            <div class="search-box">
+               <h2>Keyword</h2>
+               <form action="/searchByKeyword">
+                  <label for="keyword" class="form-label">Word or phrase in the quote</label>
+                  <input type="text" id="keyword" name="keyword" class="form-control" placeholder="life, world, man..." required>
+                  <button class="btn btn-warning">Search by Keyword</button>
+               </form>
+            </div>
+         </div>
+
+         <div class="col-md-6">
+            <div class="search-box">
+               <h2>Author</h2>
+               <form action="/searchByAuthor">
+                  <label for="authorId" class="form-label">Pick an author</label>
+                  <select id="authorId" name="authorId" class="form-select">
+                     <% for (let author of authors) { %>
+                        <option value="<%= author.authorId %>">
+                           <%= author.firstName %> <%= author.lastName %>
+                        </option>
+                     <% } %>
+                  </select>
+                  <button class="btn btn-warning">Search by Author</button>
+               </form>
+            </div>
+         </div>
+
+         <div class="col-md-6">
+            <div class="search-box">
+               <h2>Category</h2>
+               <form action="/searchByCategory">
+                  <label for="category" class="form-label">Pick a category</label>
+                  <select id="category" name="category" class="form-select">
+                     <% for (let row of categories) { %>
+                        <option value="<%= row.category %>"><%= row.category %></option>
+                     <% } %>
+                  </select>
+                  <button class="btn btn-warning">Search by Category</button>
+               </form>
+            </div>
+         </div>
+
+         <div class="col-md-6">
+            <div class="search-box">
+               <h2>Likes</h2>
+               <form action="/searchByLikes">
+                  <label class="form-label">Number of likes between</label>
+                  <div class="likes-range">
+                     <input type="number" name="minLikes" class="form-control" placeholder="Min" min="0" required>
+                     <span>and</span>
+                     <input type="number" name="maxLikes" class="form-control" placeholder="Max" min="0" required>
+                  </div>
+                  <button class="btn btn-warning">Search by Likes</button>
+               </form>
+            </div>
+         </div>
+
+      </div>
+   </main>
+
+   <%- include('partials/footer.ejs') %>
+</body>
+</html>

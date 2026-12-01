@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+   <%- include('partials/header.ejs') %>
+
+   <main class="container">
+      <h2><%= searchTitle %></h2>
+      <p class="small">
+         <%= quotes.length %> <%= quotes.length == 1 ? "quote" : "quotes" %> found. Click an author's name to learn more about them.
+      </p>
+
+      <% if (quotes.length == 0) { %>
+         <p class="no-results">No quotes matched that search. Try something else.</p>
+      <% } %>
+
+      <% for (let q of quotes) { %>
+         <div class="quote-card">
+            <p class="quote">&ldquo;<%= q.quote.trim() %>&rdquo;</p>
+            <p class="author">
+               - <a href="#" class="authorLink" id="<%= q.authorId %>"><%= q.firstName %> <%= q.lastName %></a>
+            </p>
+            <span class="badge text-bg-secondary"><%= q.category %></span>
+            <span class="badge text-bg-warning"><%= q.likes %> likes</span>
+         </div>
+      <% } %>
+
+      <a href="/" class="btn btn-outline-light mt-3">New Search</a>
+   </main>
+
+   <!-- Modal -->
+   <div class="modal fade" id="authorModal" tabindex="-1" aria-labelledby="authorModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg">
+         <div class="modal-content">
+            <div class="modal-header">
+               <h1 class="modal-title fs-5" id="authorModalLabel">Author Information</h1>
+               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+               <div id="authorInfo"></div>
+            </div>
+            <div class="modal-footer">
+               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <%- include('partials/footer.ejs') %>
+   <script src="/js/script.js"></script>
+</body>
+</html>
